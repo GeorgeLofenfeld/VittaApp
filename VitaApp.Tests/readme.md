@@ -1,4 +1,1 @@
-# Unit тесты для VitaApp
-* 
-*
-*
+## Unit тесты для VittaApp
