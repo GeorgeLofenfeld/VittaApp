@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VitaApp.Repository\VittaApp.Repository.csproj" />
+    <ProjectReference Include="..\VittaApp.Repository\VittaApp.Repository.csproj" />
   </ItemGroup>
 
   <ItemGroup>
