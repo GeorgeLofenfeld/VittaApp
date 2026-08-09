@@ -97,7 +97,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\VitaApp.Repository\VittaApp.Repository.csproj">
+    <ProjectReference Include="..\VittaApp.Repository\VittaApp.Repository.csproj">
       <Project>{fa08de27-fdba-4ef6-9734-71c81f6e7ade}</Project>
       <Name>VittaApp.Repository</Name>
     </ProjectReference>
