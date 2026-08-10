@@ -81,6 +81,7 @@ Technical Stack:
 * WPF
 * MS SQL Server
 * NUnit / NLog
+* GitHub CI
 * VS 2026
 
 2026
