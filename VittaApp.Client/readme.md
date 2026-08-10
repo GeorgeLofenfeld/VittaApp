@@ -1,2 +1,3 @@
 ## Клиенсткое WPF приложение VittaApp
-* MainWindows.xaml.cs - точка входа и методы работы основного окна
+* App.xaml.cs - логика запуска
+* MainWindows.xaml.cs - методы работы MainWindows.xaml
