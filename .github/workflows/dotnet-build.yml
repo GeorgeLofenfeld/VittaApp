@@ -41,6 +41,7 @@ jobs:
           **/bin/Release/**/*.exe
           **/bin/Release/**/*.dll
           **/bin/Release/**/*.config
+          **/bin/Release/**/license.md
 
     # Ошибка, если .exe файлы не найдутся
         if-no-files-found: error          
