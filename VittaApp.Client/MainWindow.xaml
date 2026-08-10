@@ -5,8 +5,112 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VitaApp.Client"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        Title="Платежи по заказам"
+        WindowState="Maximized">
+
     <Grid>
-        <CheckBox x:Name="CheckBox" Checked="MyCheckBox_Checked" Unchecked="MyCheckBox_Unchecked" Content="CheckBox" HorizontalAlignment="Left" Margin="468,260,0,0" VerticalAlignment="Top"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Внешний вертикальный контейнер: складывает форму и надписи друг под друга -->
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+
+            <!-- Горизонтальная линия: только для Поля ввода и Кнопки -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                <!-- Поле ввода -->
+                <TextBox x:Name="MoneyInput" 
+                 Width="250" 
+                 Height="40" 
+                 VerticalContentAlignment="Center" 
+                 FontSize="16" 
+                 Padding="5,0,0,0"
+                 PreviewTextInput="MoneyTextBoxPreviewTextInput"
+                 PreviewKeyDown="MoneyTextBoxPreviewKeyDown"
+                 DataObject.Pasting="MoneyTextBoxPasting"
+                 LostFocus="MoneyTextBoxLostFocus">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="None" AlignmentX="Left" AlignmentY="Center">
+                                                <VisualBrush.Visual>
+                                                    <TextBlock Text="Введите сумму платежа" 
+                                                       Foreground="Gray" 
+                                                       FontStyle="Italic" 
+                                                       Margin="8,0,0,0"/>
+                                                </VisualBrush.Visual>
+                                            </VisualBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <!-- Кнопка -->
+                <Button x:Name="PayButton" 
+                Content="Внести платеж" 
+                Width="150" 
+                Height="40" 
+                Margin="10,0,0,0"
+                FontSize="15" 
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Click="PayButtonClick">
+                </Button>
+
+            </StackPanel>
+
+            <!-- Этот Grid теперь находится СНИЗУ под полем ввода и кнопкой -->
+            <!-- Margin="0,12,0,0" задает фиксированный, аккуратный отступ сверху от кнопок -->
+            <Grid HorizontalAlignment="Center" Margin="0,12,0,0">
+
+                <!-- ЗЕЛЕНАЯ НАДПИСЬ -->
+                <TextBlock x:Name="SuccessMessage" 
+                   Foreground="Green" 
+                   FontSize="16" 
+                   FontWeight="Medium"
+                   HorizontalAlignment="Center" 
+                   Opacity="0">
+                    <TextBlock.Resources>
+                        <Storyboard x:Key="FadeInOutAnimation">
+                            <DoubleAnimation Storyboard.TargetName="SuccessMessage"
+                                     Storyboard.TargetProperty="Opacity"
+                                     To="1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetName="SuccessMessage"
+                                     Storyboard.TargetProperty="Opacity"
+                                     To="0" BeginTime="0:0:3" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </TextBlock.Resources>
+                </TextBlock>
+
+                <!-- КРАСНАЯ НАДПИСЬ -->
+                <TextBlock x:Name="ErrorMessage" 
+                   Foreground="Red" 
+                   FontSize="16" 
+                   FontWeight="Medium"
+                   HorizontalAlignment="Center" 
+                   Opacity="0">
+                    <TextBlock.Resources>
+                        <Storyboard x:Key="FadeInOutAnimationError">
+                            <DoubleAnimation Storyboard.TargetName="ErrorMessage" 
+                                     Storyboard.TargetProperty="Opacity" 
+                                     To="1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetName="ErrorMessage" 
+                                     Storyboard.TargetProperty="Opacity" 
+                                     To="0" BeginTime="0:0:3" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </TextBlock.Resources>
+                </TextBlock>
+
+            </Grid>
+        </StackPanel>
     </Grid>
 </Window>
