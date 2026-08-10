@@ -79,7 +79,7 @@
 Technical Stack:
 * C# / .NET Framework 4.7.2
 * WPF
-* MS SQL Server
+* MS SQL Server / EF Core
 * NUnit / NLog
 * GitHub CI
 * VS 2026
