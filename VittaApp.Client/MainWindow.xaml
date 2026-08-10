@@ -14,13 +14,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <!-- Внешний вертикальный контейнер: складывает форму и надписи друг под друга -->
+
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
-
-            <!-- Горизонтальная линия: только для Поля ввода и Кнопки -->
+            
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-
-                <!-- Поле ввода -->
                 <TextBox x:Name="MoneyInput" 
                  Width="250" 
                  Height="40" 
@@ -54,7 +51,6 @@
                     </TextBox.Style>
                 </TextBox>
 
-                <!-- Кнопка -->
                 <Button x:Name="PayButton" 
                 Content="Внести платеж" 
                 Width="150" 
@@ -68,11 +64,8 @@
 
             </StackPanel>
 
-            <!-- Этот Grid теперь находится СНИЗУ под полем ввода и кнопкой -->
-            <!-- Margin="0,12,0,0" задает фиксированный, аккуратный отступ сверху от кнопок -->
             <Grid HorizontalAlignment="Center" Margin="0,12,0,0">
 
-                <!-- ЗЕЛЕНАЯ НАДПИСЬ -->
                 <TextBlock x:Name="SuccessMessage" 
                    Foreground="Green" 
                    FontSize="16" 
@@ -91,7 +84,6 @@
                     </TextBlock.Resources>
                 </TextBlock>
 
-                <!-- КРАСНАЯ НАДПИСЬ -->
                 <TextBlock x:Name="ErrorMessage" 
                    Foreground="Red" 
                    FontSize="16" 
