@@ -35,8 +35,8 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
 
-    # Имя архива, который вы будете скачивать
-        name: my-dotnet-app-release      
+    # Имя архива
+        name: VittaAppRelease      
         path: |
           **/bin/Release/**/*.exe
           **/bin/Release/**/*.dll

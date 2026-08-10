@@ -1,3 +1,15 @@
+Technical Stack:
+* C# / .NET Framework 4.7.2 / WPF
+* MS SQL Server / EF Core
+* NUnit / NLog
+* Dependency Injection
+* Layered monolithic architecture
+* GitHub CI
+* Visual Studio
+
+2026
+
+---
 ## Разработка простого приложения с клиентской частью и базой данных
 
 ### Описание задания:
@@ -75,13 +87,3 @@
 3. Учет проблем, связанных с устаревшими данными при работе нескольких пользователей.
 4. Простота и удобство интерфейса клиентского приложения.
 5. Структура, читаемость и стиль кода.
-
-Technical Stack:
-* C# / .NET Framework 4.7.2
-* WPF
-* MS SQL Server / EF Core
-* NUnit / NLog
-* GitHub CI
-* VS 2026
-
-2026

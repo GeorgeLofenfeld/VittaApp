@@ -45,13 +45,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Content Include="Scripts\Tables\CreateTablePayments.sql" />
+    <Content Include="Scripts\Tables\CreateTableOrders.sql" />
+    <Content Include="Scripts\Tables\CreateTableArrivalMoney.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Scripts\" />
-    <Folder Include="Tables\" />
+    <Folder Include="Entities\" />
+    <Folder Include="Scripts\ForeignKeys\" />
+    <Folder Include="Scripts\Indexes\" />
+    <Folder Include="Scripts\Triggers\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="readme.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\CreateDatabaseVitta.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
