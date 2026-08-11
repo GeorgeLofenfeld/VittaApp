@@ -14,7 +14,7 @@ namespace VittaApp.Client
         /// <summary>
         /// Шаблон регулярного выражения для валидации ввода при оплате
         /// </summary>
-        private readonly string _regex = @"^[0-9]+(\.[0-9]{0,2})?$";
+        private readonly string _regex = @"^[1-9][0-9]*(\.[0-9]{0,2})?$";
 
         public MainWindow()
         {
@@ -29,7 +29,7 @@ namespace VittaApp.Client
         {
             var textBox = sender as TextBox;
 
-            // Формируем строку, которая получится, если пользователь введет этот символ
+            // Формируем строку, которая получится, если пользователь введет символ
             // Учитываем текущее выделение (если пользователь что-то выделил и заменяет новой цифрой)
             string currentText = textBox.Text;
             int selectionStart = textBox.SelectionStart;
@@ -38,8 +38,6 @@ namespace VittaApp.Client
             string proposedText = currentText.Remove(selectionStart, selectionLength)
                                              .Insert(selectionStart, e.Text);
 
-            // ^[0-9]+ - должна начинаться с одной или более цифр (первым символом не может быть точка)
-            // (\.[0-9]{0,2})?$ - точка и от 0 до 2 цифр после неё (необязательно)
             string regexPattern = _regex;
 
             // Если итоговый текст не соответствует шаблону, блокируем ввод
@@ -51,6 +49,7 @@ namespace VittaApp.Client
         /// </summary>
         private void MoneyTextBoxPreviewKeyDown(object sender, KeyEventArgs e)
         {
+            // Запрещаем пробелы
             if (e.Key == Key.Space)
             {
                 e.Handled = true;
@@ -76,10 +75,10 @@ namespace VittaApp.Client
                 string proposedText = currentText.Remove(selectionStart, selectionLength)
                                                  .Insert(selectionStart, pastedText);
 
-                // Проверяем по тому же правилу: только цифры, первая не точка, максимум 2 знака после точки
                 if (!Regex.IsMatch(proposedText, _regex))
                 {
-                    e.CancelCommand(); // Отменяем вставку
+                    // Отменяем вставку
+                    e.CancelCommand();
                 }
             }
             else
