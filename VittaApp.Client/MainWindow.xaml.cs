@@ -1,7 +1,13 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using VittaApp.Repository.Entities;
 using VittaApp.Repository.IRepository;
 
 namespace VittaApp.Client
@@ -11,6 +17,10 @@ namespace VittaApp.Client
     /// </summary>
     public partial class MainWindow : Window
     {
+        public ObservableCollection<ArrivalMoney> ArrivalMoneyTable { get; set; } = new ObservableCollection<ArrivalMoney>();
+        public ObservableCollection<Payment> PaymentsTable { get; set; } = new ObservableCollection<Payment>();
+        public ObservableCollection<Order> OrdersTable { get; set; } = new ObservableCollection<Order>();
+
         /// <summary>
         /// Шаблон регулярного выражения для валидации ввода при оплате
         /// </summary>
@@ -22,11 +32,58 @@ namespace VittaApp.Client
 
         public MainWindow(IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository)
         {
+            InitializeComponent();
+
             _orderRepository = orderRepository;
             _paymentRepository = paymentsRepository;
             _arrivalMoneyRepository = arrivalMoneyRepository;
 
-            InitializeComponent();
+            DataContext = this;
+
+            Loaded += MainWindow_Loaded;
+        }
+
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            Loaded -= MainWindow_Loaded;
+
+            LoadingBar.Visibility = Visibility.Visible;
+
+            ArrivalMoney.Visibility = Visibility.Collapsed;
+            Payments.Visibility = Visibility.Collapsed;
+            Orders.Visibility = Visibility.Collapsed;
+
+            try
+            {
+                var arrivalMoneysFromDb = await _arrivalMoneyRepository.GetAllArrivalMoneysAsync();
+                var paymentsFromDb = await _paymentRepository.GetAllPaymentsAsync();
+                var ordersFromDb = await _orderRepository.GetAllOrdersAsync();
+
+                foreach (var arrivalMoney in arrivalMoneysFromDb)
+                {
+                    ArrivalMoneyTable.Add(arrivalMoney);
+                }
+                foreach (var payment in paymentsFromDb)
+                {
+                    PaymentsTable.Add(payment);
+                }
+                foreach (var order in ordersFromDb)
+                {
+                    OrdersTable.Add(order);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}");
+            }
+            finally
+            {
+                LoadingBar.Visibility = Visibility.Collapsed;
+
+                ArrivalMoney.Visibility = Visibility.Visible;
+                Payments.Visibility = Visibility.Visible;
+                Orders.Visibility = Visibility.Visible;
+            }
         }
 
         #region "MoneyTextBox"
@@ -144,6 +201,33 @@ namespace VittaApp.Client
             errorStoryboard.Begin();
 
             MoneyInput.Clear();
+        }
+        #endregion
+
+        #region "DataGrid"
+        /// <summary>
+        /// Обработчик генерации колонок таблиц
+        /// </summary>
+        private void DataGrid_AutoGeneratingColumn(object sender,DataGridAutoGeneratingColumnEventArgs e)
+        {
+            // Проверяем, что создается текстовая колонка
+            if (e.Column is DataGridTextColumn textColumn)
+            {
+                // Создаем стиль для текстового блока внутри ячейки
+                var style = new Style(typeof(TextBlock));
+
+                // Включаем автоперенос текста на новые строки
+                style.Setters.Add(new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap));
+
+                // Добавляем внутренние отступы
+                style.Setters.Add(new Setter(MarginProperty, new Thickness(6, 4, 6, 4)));
+
+                // Центрируем текст по вертикали
+                style.Setters.Add(new Setter(VerticalAlignmentProperty, VerticalAlignment.Center));
+
+                // Применяем стиль к текущей генерируемой колонке
+                textColumn.ElementStyle = style;
+            }
         }
         #endregion
     }

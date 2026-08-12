@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Threading;
 using System.Threading.Tasks;
 using VittaApp.Repository.Entities;
 using VittaApp.Repository.IRepository;
@@ -16,7 +17,7 @@ namespace VittaApp.Repository.Repository
             _contextFactory = contextFactory;
         }
 
-        public async Task<List<Payment>> GetAllPaymentsAsync()
+        public async Task<List<Payment>> GetAllPaymentsAsync(CancellationToken token = default)
         {
             using (var context = _contextFactory())
             {
