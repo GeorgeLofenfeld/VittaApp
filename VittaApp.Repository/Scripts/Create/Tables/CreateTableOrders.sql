@@ -6,7 +6,8 @@ BEGIN
         [Date] DATETIME NOT NULL,
         [Sum] DECIMAL(18, 2) NOT NULL,
         [PaymentSum] DECIMAL(18, 2) NOT NULL,
-        CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED ([Number] ASC)
+        CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED ([Number] ASC),
+        CONSTRAINT [CK_Orders_PaymentSum_LE_Sum] CHECK ([PaymentSum] <= [Sum])
     );
 END
 GO

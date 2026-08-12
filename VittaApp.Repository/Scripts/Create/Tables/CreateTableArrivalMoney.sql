@@ -6,7 +6,8 @@ BEGIN
         [Date] DATETIME NOT NULL,
         [Sum] DECIMAL(18, 2) NOT NULL,
         [Rest] DECIMAL(18, 2) NOT NULL,
-        CONSTRAINT [PK_ArrivalMoney] PRIMARY KEY CLUSTERED ([Number] ASC)
+        CONSTRAINT [PK_ArrivalMoney] PRIMARY KEY CLUSTERED ([Number] ASC),
+        CONSTRAINT [CK_ArrivalMoney_Rest_NonNegative] CHECK ([Rest] >= 0)
     );
 END
 GO

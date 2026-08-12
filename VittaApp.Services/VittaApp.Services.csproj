@@ -64,5 +64,11 @@
     <None Include="packages.config" />
     <None Include="readme.md" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VittaApp.Repository\VittaApp.Repository.csproj">
+      <Project>{fa08de27-fdba-4ef6-9734-71c81f6e7ade}</Project>
+      <Name>VittaApp.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

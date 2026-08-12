@@ -2,9 +2,8 @@
 using System;
 using System.Windows;
 using VittaApp.Services;
-using VittaApp.Client;
 
-namespace VitaApp.Client
+namespace VittaApp.Client
 {
     public partial class App : Application
     {

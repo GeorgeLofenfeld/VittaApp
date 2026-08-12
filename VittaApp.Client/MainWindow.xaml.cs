@@ -1,8 +1,8 @@
-﻿using NLog;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using VittaApp.Repository.IRepository;
 
 namespace VittaApp.Client
 {
@@ -16,8 +16,16 @@ namespace VittaApp.Client
         /// </summary>
         private readonly string _regex = @"^[1-9][0-9]*(\.[0-9]{0,2})?$";
 
-        public MainWindow()
+        private readonly IOrderRepository _orderRepository;
+        private readonly IPaymentRepository _paymentRepository;
+        private readonly IArrivalMoneyRepository _arrivalMoneyRepository;
+
+        public MainWindow(IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository)
         {
+            _orderRepository = orderRepository;
+            _paymentRepository = paymentsRepository;
+            _arrivalMoneyRepository = arrivalMoneyRepository;
+
             InitializeComponent();
         }
 
@@ -112,7 +120,7 @@ namespace VittaApp.Client
         /// <summary>
         /// Обработка события Click у PayButton
         /// </summary>
-        private void PayButtonClick(object sender, RoutedEventArgs e)
+        private async void PayButtonClick(object sender, RoutedEventArgs e)
         {
             var successStoryboard = (System.Windows.Media.Animation.Storyboard)SuccessMessage.Resources["FadeInOutAnimation"];
             var errorStoryboard = (System.Windows.Media.Animation.Storyboard)ErrorMessage.Resources["FadeInOutAnimationError"];

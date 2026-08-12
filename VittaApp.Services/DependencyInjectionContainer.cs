@@ -1,5 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using NLog;
+using System;
+using VittaApp.Repository;
+using VittaApp.Repository.IRepository;
+using VittaApp.Repository.Repository;
 
 namespace VittaApp.Services
 {
@@ -8,6 +12,14 @@ namespace VittaApp.Services
         public static IServiceCollection RegisterApplicationServices(this IServiceCollection services)
         {
             services.AddTransient<ILogger>(provider => LogManager.GetCurrentClassLogger());
+
+            #region "Repositories"
+            services.AddTransient<DB>();
+            services.AddTransient<Func<DB>>(provider => () => provider.GetRequiredService<DB>());
+            services.AddTransient<IOrderRepository, OrderRepository>();
+            services.AddTransient<IPaymentRepository, PaymentRepository>();
+            services.AddTransient<IArrivalMoneyRepository, ArrivalMoneyRepository>();
+            #endregion
 
             return services;
         }

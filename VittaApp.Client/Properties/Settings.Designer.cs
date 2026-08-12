@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace VitaApp.Client.Properties
+namespace VittaApp.Client.Properties
 {
 
 
