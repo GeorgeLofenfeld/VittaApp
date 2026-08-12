@@ -1,21 +1,20 @@
 ﻿using System;
 using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 
 namespace VittaApp.Repository.DTO
 {
     public class PaymentDTO
     {
         [DisplayName("Идентификатор")]
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         [DisplayName("Номер заказа")]
-        public int Order { get; set; }
+        public string Order { get; set; }
 
         [DisplayName("Номер прихода")]
-        public int ArrivalMoney { get; set; }
+        public string ArrivalMoney { get; set; }
 
         [DisplayName("Сумма платежа")]
-        public decimal PaymentSum { get; set; }
+        public string PaymentSum { get; set; }
     }
 }

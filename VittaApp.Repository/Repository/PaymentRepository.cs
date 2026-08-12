@@ -24,5 +24,22 @@ namespace VittaApp.Repository.Repository
                 return await context.Payments.AsNoTracking().ToListAsync();
             }
         }
+
+        public async Task InsertAsync(Payment payment, CancellationToken token = default)
+        {
+            using (var context = _contextFactory())
+            {
+                context.Payments.Add(payment);
+                await context.SaveChangesAsync(token);
+            }
+        }
+
+        public async Task SaveChangesAsync(CancellationToken token = default)
+        {
+            using (var context = _contextFactory())
+            {
+                await context.SaveChangesAsync(token);
+            }
+        }
     }
 }

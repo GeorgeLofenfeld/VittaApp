@@ -4,6 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VittaApp.Repository.Entities
 {
+    /// <summary>
+    /// Табличная сущность таблицы Платежи
+    /// </summary>
     [Table("Payments", Schema = "dbo")]
     public class Payment
     {

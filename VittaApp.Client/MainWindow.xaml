@@ -35,13 +35,19 @@
                           ColumnWidth="*" 
                           IsReadOnly="True" 
                           ClipboardCopyMode="ExcludeHeader" 
-                          SelectionMode="Extended" 
-                          SelectionUnit="CellOrRowHeader" 
-                          CanUserReorderColumns="False"  
+                          SelectionMode="Single" 
+                          SelectionUnit="FullRow"  
+                          SelectionChanged="ArrivalMoneySelectionChanged"
+                          CanUserReorderColumns="False" 
                           CanUserResizeColumns="False" 
                           HorizontalScrollBarVisibility="Auto" 
                           VerticalScrollBarVisibility="Auto" 
-                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn">
+                    <DataGrid.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{x:Static SystemColors.HighlightColor}"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{x:Static SystemColors.HighlightTextColor}"/>
+                    </DataGrid.Resources>
+                </DataGrid>
             </Grid>
 
             <Grid Grid.Column="1" Margin="5">
@@ -64,7 +70,7 @@
                           CanUserResizeColumns="False" 
                           HorizontalScrollBarVisibility="Auto" 
                           VerticalScrollBarVisibility="Auto" 
-                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn"/>
             </Grid>
 
             <Grid Grid.Column="2" Margin="5">
@@ -80,13 +86,19 @@
                           Visibility="Collapsed" 
                           ColumnWidth="*" IsReadOnly="True" 
                           ClipboardCopyMode="ExcludeHeader" 
-                          SelectionMode="Extended" 
-                          SelectionUnit="CellOrRowHeader" 
+                          SelectionMode="Single" 
+                          SelectionUnit="FullRow" 
+                          SelectionChanged="OrdersSelectionChanged"
                           CanUserReorderColumns="False" 
                           CanUserResizeColumns="False" 
                           HorizontalScrollBarVisibility="Auto" 
                           VerticalScrollBarVisibility="Auto" 
-                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn">
+                    <DataGrid.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{x:Static SystemColors.HighlightColor}"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{x:Static SystemColors.HighlightTextColor}"/>
+                    </DataGrid.Resources>
+                </DataGrid>
             </Grid>
         </Grid>
 
@@ -95,10 +107,13 @@
                  IsIndeterminate="True" 
                  Height="20" 
                  Width="200"
-                 Visibility="Visible"/>
+                 Visibility="Visible"
+                 FlowDirection="LeftToRight"/>
 
         <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
 
+            <TextBlock Grid.Column="1" Text="Выделите строку в таблице 'Приход' и 'Заказ' для внесения платежа" FontSize="13" Foreground="DimGray" Margin="5,5,5,15" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Medium"/>
+            
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <TextBox x:Name="MoneyInput" 
                  Width="250" 
