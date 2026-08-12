@@ -1,20 +1,21 @@
 ﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace VittaApp.Repository.DTO
 {
     public class OrderDTO
     {
-        [Display(Name = "Номер")]
+        [DisplayName("Номер")]
         public int Number { get; set; }
 
-        [Display(Name = "Дата")]
-        public DateTime Date { get; set; }
+        [DisplayName("Дата")]
+        public string Date { get; set; }
 
-        [Display(Name = "Сумма")]
+        [DisplayName("Сумма")]
         public decimal Sum { get; set; }
 
-        [Display(Name = "Сумма платежей")]
+        [DisplayName("Сумма платежей")]
         public decimal PaymentSum { get; set; }
     }
 }

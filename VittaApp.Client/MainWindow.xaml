@@ -27,7 +27,21 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Приход" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
-                <DataGrid x:Name="ArrivalMoney" Grid.Row="1" ItemsSource="{Binding ArrivalMoneyTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                <DataGrid x:Name="ArrivalMoney" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding ArrivalMoneyTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" 
+                          IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Extended" 
+                          SelectionUnit="CellOrRowHeader" 
+                          CanUserReorderColumns="False"  
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
             </Grid>
 
             <Grid Grid.Column="1" Margin="5">
@@ -36,7 +50,21 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Платежи" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
-                <DataGrid x:Name="Payments" Grid.Row="1" ItemsSource="{Binding PaymentsTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                <DataGrid x:Name="Payments" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding PaymentsTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" 
+                          IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Extended" 
+                          SelectionUnit="CellOrRowHeader" 
+                          CanUserReorderColumns="False" 
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
             </Grid>
 
             <Grid Grid.Column="2" Margin="5">
@@ -45,7 +73,20 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Заказы" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
-                <DataGrid x:Name="Orders" Grid.Row="1" ItemsSource="{Binding OrdersTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                <DataGrid x:Name="Orders" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding OrdersTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Extended" 
+                          SelectionUnit="CellOrRowHeader" 
+                          CanUserReorderColumns="False" 
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
             </Grid>
         </Grid>
 

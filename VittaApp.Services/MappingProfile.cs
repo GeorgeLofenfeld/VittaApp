@@ -8,9 +8,11 @@ namespace VittaApp.Services
     {
         public MappingProfile()
         {
-            CreateMap<ArrivalMoney, ArrivalMoneyDTO>();
+            CreateMap<ArrivalMoney, ArrivalMoneyDTO>()
+                .ForMember(dest => dest.Date, opt => opt.MapFrom(src => src.Date.ToString("dd.MM.yyyy")));
+            CreateMap<Order, OrderDTO>()
+                .ForMember(dest => dest.Date, opt => opt.MapFrom(src => src.Date.ToString("dd.MM.yyyy")));
             CreateMap<Payment, PaymentDTO>();
-            CreateMap<Order, OrderDTO>();
         }
     }
 }

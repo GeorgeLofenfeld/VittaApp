@@ -11,6 +11,7 @@ using VittaApp.Services;
 using VittaApp.Repository.DTO;
 using VittaApp.Repository.Entities;
 using VittaApp.Repository.IRepository;
+using System.ComponentModel;
 
 namespace VittaApp.Client
 {
@@ -217,11 +218,25 @@ namespace VittaApp.Client
         /// </summary>
         private void DataGrid_AutoGeneratingColumn(object sender,DataGridAutoGeneratingColumnEventArgs e)
         {
+            // Ищем атрибут DisplayName у свойства модели
+            PropertyDescriptor descriptor = e.PropertyDescriptor as System.ComponentModel.PropertyDescriptor;
+
+            if (descriptor != null)
+            {
+                DisplayNameAttribute displayName = descriptor.Attributes[typeof(System.ComponentModel.DisplayNameAttribute)] as System.ComponentModel.DisplayNameAttribute;
+
+                if (displayName != null && !string.IsNullOrEmpty(displayName.DisplayName))
+                {
+                    // Устанавливаем имя заголовка из атрибута
+                    e.Column.Header = displayName.DisplayName;
+                }
+            }
+
             // Проверяем, что создается текстовая колонка
             if (e.Column is DataGridTextColumn textColumn)
             {
                 // Создаем стиль для текстового блока внутри ячейки
-                var style = new Style(typeof(TextBlock));
+                Style style = new Style(typeof(TextBlock));
 
                 // Включаем автоперенос текста на новые строки
                 style.Setters.Add(new Setter(TextBlock.TextWrappingProperty, TextWrapping.Wrap));
