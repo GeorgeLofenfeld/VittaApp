@@ -7,12 +7,12 @@ using System.Windows;
 // Общие сведения об этой сборке предоставляются следующим набором
 // набор атрибутов. Измените значения этих атрибутов, чтобы изменить сведения,
 // связанные со сборкой.
-[assembly: AssemblyTitle("VitaApp.Client")]
+[assembly: AssemblyTitle("VittaApp.Client")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("VitaApp.Client")]
-[assembly: AssemblyCopyright("Copyright ©  2026")]
+[assembly: AssemblyProduct("VittaApp.Client")]
+[assembly: AssemblyCopyright("Copyright © 2026 GeorgeL.")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

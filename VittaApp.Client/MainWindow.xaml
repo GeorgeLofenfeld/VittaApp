@@ -3,10 +3,203 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:VitaApp.Client"
+        xmlns:local="clr-namespace:VittaApp.Client"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        Title="Платежи по заказам"
+        WindowState="Maximized">
     <Grid>
-        <CheckBox x:Name="CheckBox" Checked="MyCheckBox_Checked" Unchecked="MyCheckBox_Unchecked" Content="CheckBox" HorizontalAlignment="Left" Margin="468,260,0,0" VerticalAlignment="Top"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Приход" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="ArrivalMoney" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding ArrivalMoneyTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" 
+                          IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Single" 
+                          SelectionUnit="FullRow"  
+                          SelectionChanged="ArrivalMoneySelectionChanged"
+                          CanUserReorderColumns="False" 
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn">
+                    <DataGrid.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{x:Static SystemColors.HighlightColor}"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{x:Static SystemColors.HighlightTextColor}"/>
+                    </DataGrid.Resources>
+                </DataGrid>
+            </Grid>
+
+            <Grid Grid.Column="1" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Платежи" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="Payments" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding PaymentsTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" 
+                          IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Extended" 
+                          SelectionUnit="CellOrRowHeader" 
+                          CanUserReorderColumns="False" 
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn"/>
+            </Grid>
+
+            <Grid Grid.Column="2" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Заказы" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="Orders" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding OrdersTable}" 
+                          AutoGenerateColumns="True" 
+                          Visibility="Collapsed" 
+                          ColumnWidth="*" IsReadOnly="True" 
+                          ClipboardCopyMode="ExcludeHeader" 
+                          SelectionMode="Single" 
+                          SelectionUnit="FullRow" 
+                          SelectionChanged="OrdersSelectionChanged"
+                          CanUserReorderColumns="False" 
+                          CanUserResizeColumns="False" 
+                          HorizontalScrollBarVisibility="Auto" 
+                          VerticalScrollBarVisibility="Auto" 
+                          AutoGeneratingColumn="DataGridAutoGeneratingColumn">
+                    <DataGrid.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{x:Static SystemColors.HighlightColor}"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{x:Static SystemColors.HighlightTextColor}"/>
+                    </DataGrid.Resources>
+                </DataGrid>
+            </Grid>
+        </Grid>
+
+        <ProgressBar x:Name="LoadingBar" 
+                 Grid.Row="0" 
+                 IsIndeterminate="True" 
+                 Height="20" 
+                 Width="200"
+                 Visibility="Visible"
+                 FlowDirection="LeftToRight"/>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+
+            <TextBlock Grid.Column="1" Text="Выделите строку в таблице 'Приход' и 'Заказ' для внесения платежа" FontSize="13" Foreground="DimGray" Margin="5,5,5,15" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Medium"/>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBox x:Name="MoneyInput" 
+                 Width="250" 
+                 Height="40" 
+                 VerticalContentAlignment="Center" 
+                 FontSize="16" 
+                 Padding="5,0,0,0"
+                 PreviewTextInput="MoneyTextBoxPreviewTextInput"
+                 PreviewKeyDown="MoneyTextBoxPreviewKeyDown"
+                 DataObject.Pasting="MoneyTextBoxPasting"
+                 LostFocus="MoneyTextBoxLostFocus">
+                    <TextBox.Style>
+                        <Style TargetType="TextBox">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="None" AlignmentX="Left" AlignmentY="Center">
+                                                <VisualBrush.Visual>
+                                                    <TextBlock Text="Введите сумму платежа" 
+                                                       Foreground="Gray" 
+                                                       FontStyle="Italic" 
+                                                       Margin="8,0,0,0"/>
+                                                </VisualBrush.Visual>
+                                            </VisualBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBox.Style>
+                </TextBox>
+
+                <Button x:Name="PayButton" 
+                Content="Внести платеж" 
+                Width="150" 
+                Height="40" 
+                Margin="10,0,0,0"
+                FontSize="15" 
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Click="PayButtonClick">
+                </Button>
+
+            </StackPanel>
+
+            <Grid HorizontalAlignment="Center" Margin="0,12,0,0">
+
+                <TextBlock x:Name="SuccessMessage" 
+                   Foreground="Green" 
+                   FontSize="16" 
+                   FontWeight="Medium"
+                   HorizontalAlignment="Center" 
+                   Opacity="0">
+                    <TextBlock.Resources>
+                        <Storyboard x:Key="FadeInOutAnimation">
+                            <DoubleAnimation Storyboard.TargetName="SuccessMessage"
+                                     Storyboard.TargetProperty="Opacity"
+                                     To="1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetName="SuccessMessage"
+                                     Storyboard.TargetProperty="Opacity"
+                                     To="0" BeginTime="0:0:3" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </TextBlock.Resources>
+                </TextBlock>
+
+                <TextBlock x:Name="ErrorMessage" 
+                   Foreground="Red" 
+                   FontSize="16" 
+                   FontWeight="Medium"
+                   HorizontalAlignment="Center" 
+                   Opacity="0">
+                    <TextBlock.Resources>
+                        <Storyboard x:Key="FadeInOutAnimationError">
+                            <DoubleAnimation Storyboard.TargetName="ErrorMessage" 
+                                     Storyboard.TargetProperty="Opacity" 
+                                     To="1" Duration="0:0:0.3"/>
+                            <DoubleAnimation Storyboard.TargetName="ErrorMessage" 
+                                     Storyboard.TargetProperty="Opacity" 
+                                     To="0" BeginTime="0:0:3" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </TextBlock.Resources>
+                </TextBlock>
+
+            </Grid>
+        </StackPanel>
     </Grid>
 </Window>
