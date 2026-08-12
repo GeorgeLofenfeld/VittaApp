@@ -2,7 +2,6 @@
 using NLog;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -12,6 +11,7 @@ using System.Windows.Input;
 using VittaApp.Repository.DTO;
 using VittaApp.Repository.Entities;
 using VittaApp.Repository.IRepository;
+using VittaApp.Repository.Services;
 using VittaApp.Services;
 
 namespace VittaApp.Client
@@ -21,6 +21,9 @@ namespace VittaApp.Client
     /// </summary>
     public partial class MainWindow : Window
     {
+        /// <summary>
+        /// Типы для отображения данных в таблицах интерфейса
+        /// </summary>
         public BulkObservableCollection<ArrivalMoneyDTO> ArrivalMoneyTable { get; set; } = new BulkObservableCollection<ArrivalMoneyDTO>();
         public BulkObservableCollection<PaymentDTO> PaymentsTable { get; set; } = new BulkObservableCollection<PaymentDTO>();
         public BulkObservableCollection<OrderDTO> OrdersTable { get; set; } = new BulkObservableCollection<OrderDTO>();
@@ -40,13 +43,17 @@ namespace VittaApp.Client
         /// </summary>
         private string _selectedOrderNumber = null;
 
+        /// <summary>
+        /// Зависимости
+        /// </summary>
         private readonly ILogger _log;
         private readonly IMapper _mapper;
         private readonly IOrderRepository _orderRepository;
         private readonly IPaymentRepository _paymentRepository;
         private readonly IArrivalMoneyRepository _arrivalMoneyRepository;
+        private readonly ITableDependencyService _tableDependencyService;
 
-        public MainWindow(ILogger log, IMapper mapper, IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository)
+        public MainWindow(ILogger log, IMapper mapper, IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository, ITableDependencyService tableDependencyService)
         {
             InitializeComponent();
 
@@ -55,10 +62,20 @@ namespace VittaApp.Client
             _orderRepository = orderRepository;
             _paymentRepository = paymentsRepository;
             _arrivalMoneyRepository = arrivalMoneyRepository;
+            _tableDependencyService = tableDependencyService;
+
+            // Подписываемся на событие
+            _tableDependencyService.OnDataChanged += OnDatabaseDataChanged;
 
             DataContext = this;
 
             Loaded += MainWindow_Loaded;
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _tableDependencyService.OnDataChanged -= OnDatabaseDataChanged;
+            base.OnClosed(e);
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -77,6 +94,7 @@ namespace VittaApp.Client
         }
 
         #region "MoneyTextBox"
+
         /// <summary>
         /// Обработка события PriviewTextInput у MoneyText
         /// </summary>
@@ -265,6 +283,7 @@ namespace VittaApp.Client
         #endregion
 
         #region "DataGrid"
+
         /// <summary>
         /// Обработчик генерации колонок таблиц
         /// </summary>
@@ -346,7 +365,7 @@ namespace VittaApp.Client
                 _selectedOrderNumber = null;
             }
         }
-        
+
         /// <summary>
         /// Выгрузка данных из БД
         /// </summary>
@@ -387,6 +406,18 @@ namespace VittaApp.Client
             {
                 LoadingBar.Visibility = Visibility.Collapsed;
             }
+        }
+
+        /// <summary>
+        /// Подписка на событие изменения данных в БД
+        /// </summary>
+        private void OnDatabaseDataChanged()
+        {
+            // Перенаправляем выполнение в UI поток WPF
+            _ = Dispatcher.Invoke(async () =>
+            {
+                await LoadDataFromDatabaseAsync();
+            });
         }
     }
 }

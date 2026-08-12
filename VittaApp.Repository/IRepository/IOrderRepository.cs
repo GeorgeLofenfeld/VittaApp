@@ -6,7 +6,7 @@ using VittaApp.Repository.Entities;
 namespace VittaApp.Repository.IRepository
 {
     /// <summary>
-    /// Ррепозиторий dbo.Orders
+    /// Репозиторий dbo.Orders
     /// </summary>
     public interface IOrderRepository
     {

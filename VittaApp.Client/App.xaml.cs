@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
+using VittaApp.Repository.Services;
 using VittaApp.Services;
 
 namespace VittaApp.Client
@@ -25,9 +26,21 @@ namespace VittaApp.Client
         {
             base.OnStartup(e);
 
-            var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+            // Извлекаем службу уведомлений из контейнера и запускаем Service Broker
+            var sqlService = _serviceProvider.GetRequiredService<ITableDependencyService>();
+            sqlService.Start();
 
+            var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
             mainWindow.Show();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            // Гарантированно отключаем SqlDependency при закрытии приложения
+            var sqlService = _serviceProvider?.GetService<ITableDependencyService>();
+            sqlService?.Stop();
+
+            base.OnExit(e);
         }
     }
 }

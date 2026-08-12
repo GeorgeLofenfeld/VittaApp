@@ -6,7 +6,7 @@ using VittaApp.Repository.Entities;
 namespace VittaApp.Repository.IRepository
 {
     /// <summary>
-    /// Ррепозиторий dbo.Payments
+    /// Репозиторий dbo.Payments
     /// </summary>
     public interface IArrivalMoneyRepository
     {

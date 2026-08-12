@@ -1,10 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using NLog;
 using System;
+using System.Configuration;
 using System.Reflection;
 using VittaApp.Repository;
 using VittaApp.Repository.IRepository;
 using VittaApp.Repository.Repository;
+using VittaApp.Repository.Services;
 
 namespace VittaApp.Services
 {
@@ -22,6 +24,18 @@ namespace VittaApp.Services
             services.AddTransient<IOrderRepository, OrderRepository>();
             services.AddTransient<IPaymentRepository, PaymentRepository>();
             services.AddTransient<IArrivalMoneyRepository, ArrivalMoneyRepository>();
+            #endregion
+
+            #region "Database Notifications"
+            string connString = ConfigurationManager.ConnectionStrings["DefaultConnection"]?.ConnectionString;
+
+            if (string.IsNullOrEmpty(connString))
+            {
+                throw new InvalidOperationException("Строка подключения 'DefaultConnection' не найдена в App.config");
+            }
+
+            services.AddSingleton<ITableDependencyService>(provider =>
+                new TableDependencyService(connString));
             #endregion
 
             return services;
