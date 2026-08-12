@@ -57,7 +57,7 @@
     <Compile Include="DB.cs" />
     <Compile Include="DTO\ArrivalMoneyDTO.cs" />
     <Compile Include="DTO\OrderDTO.cs" />
-    <Compile Include="DTO\PaymentsDTO.cs" />
+    <Compile Include="DTO\PaymentDTO.cs" />
     <Compile Include="Entities\ArrivalMoney.cs" />
     <Compile Include="Entities\Order.cs" />
     <Compile Include="Entities\Payment.cs" />

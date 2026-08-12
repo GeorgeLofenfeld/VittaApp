@@ -1,6 +1,6 @@
 Technical Stack:
 * C# / .NET Framework 4.7.2 / WPF
-* MS SQL Server / EF Core / DataBase First
+* MS SQL Server / EF Core / DataBase First / AutoMapper
 * NUnit / NLog
 * Dependency Injection
 * Layered monolithic architecture

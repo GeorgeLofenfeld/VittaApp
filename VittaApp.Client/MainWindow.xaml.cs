@@ -1,12 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using NLog;
+using AutoMapper;
+using VittaApp.Services;
+using VittaApp.Repository.DTO;
 using VittaApp.Repository.Entities;
 using VittaApp.Repository.IRepository;
 
@@ -17,23 +19,27 @@ namespace VittaApp.Client
     /// </summary>
     public partial class MainWindow : Window
     {
-        public ObservableCollection<ArrivalMoney> ArrivalMoneyTable { get; set; } = new ObservableCollection<ArrivalMoney>();
-        public ObservableCollection<Payment> PaymentsTable { get; set; } = new ObservableCollection<Payment>();
-        public ObservableCollection<Order> OrdersTable { get; set; } = new ObservableCollection<Order>();
+        public BulkObservableCollection<ArrivalMoneyDTO> ArrivalMoneyTable { get; set; } = new BulkObservableCollection<ArrivalMoneyDTO>();
+        public BulkObservableCollection<PaymentDTO> PaymentsTable { get; set; } = new BulkObservableCollection<PaymentDTO>();
+        public BulkObservableCollection<OrderDTO> OrdersTable { get; set; } = new BulkObservableCollection<OrderDTO>();
 
         /// <summary>
         /// Шаблон регулярного выражения для валидации ввода при оплате
         /// </summary>
         private readonly string _regex = @"^[1-9][0-9]*(\.[0-9]{0,2})?$";
 
+        private readonly ILogger _log;
+        private readonly IMapper _mapper;
         private readonly IOrderRepository _orderRepository;
         private readonly IPaymentRepository _paymentRepository;
         private readonly IArrivalMoneyRepository _arrivalMoneyRepository;
 
-        public MainWindow(IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository)
+        public MainWindow(ILogger log, IMapper mapper, IOrderRepository orderRepository, IPaymentRepository paymentsRepository, IArrivalMoneyRepository arrivalMoneyRepository)
         {
             InitializeComponent();
 
+            _log = log;
+            _mapper = mapper;
             _orderRepository = orderRepository;
             _paymentRepository = paymentsRepository;
             _arrivalMoneyRepository = arrivalMoneyRepository;
@@ -55,26 +61,27 @@ namespace VittaApp.Client
 
             try
             {
-                var arrivalMoneysFromDb = await _arrivalMoneyRepository.GetAllArrivalMoneysAsync();
-                var paymentsFromDb = await _paymentRepository.GetAllPaymentsAsync();
-                var ordersFromDb = await _orderRepository.GetAllOrdersAsync();
+                List<ArrivalMoney> arrivalMoneysFromDb = await _arrivalMoneyRepository.GetAllArrivalMoneysAsync();
+                List<Payment> paymentsFromDb = await _paymentRepository.GetAllPaymentsAsync();
+                List<Order> ordersFromDb = await _orderRepository.GetAllOrdersAsync();
 
-                foreach (var arrivalMoney in arrivalMoneysFromDb)
-                {
-                    ArrivalMoneyTable.Add(arrivalMoney);
-                }
-                foreach (var payment in paymentsFromDb)
-                {
-                    PaymentsTable.Add(payment);
-                }
-                foreach (var order in ordersFromDb)
-                {
-                    OrdersTable.Add(order);
-                }
+                List<ArrivalMoneyDTO> arrivalMoneys = _mapper.Map<List<ArrivalMoneyDTO>>(arrivalMoneysFromDb);
+                List<PaymentDTO> payments = _mapper.Map<List<PaymentDTO>>(paymentsFromDb);
+                List<OrderDTO> orders = _mapper.Map<List<OrderDTO>>(ordersFromDb);
+
+                ArrivalMoneyTable.Clear();
+                PaymentsTable.Clear();
+                OrdersTable.Clear();
+
+                ArrivalMoneyTable.AddRange(arrivalMoneys);
+                PaymentsTable.AddRange(payments);
+                OrdersTable.AddRange(orders);
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка: {ex.Message}");
+
+                _log.Error(ex);
             }
             finally
             {

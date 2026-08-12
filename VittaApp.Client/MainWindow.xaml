@@ -21,46 +21,34 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <DataGrid x:Name="ArrivalMoney" 
-                      Grid.Column="0" 
-                      ItemsSource="{Binding ArrivalMoneyTable}" 
-                      AutoGenerateColumns="True" 
-                      Visibility="Collapsed" 
-                      Margin="5"
-                      ColumnWidth="*"
-                      IsReadOnly="True"
-                      CanUserReorderColumns="False"
-                      CanUserResizeColumns="False"
-                      HorizontalScrollBarVisibility="Auto"
-                      AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Приход" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="ArrivalMoney" Grid.Row="1" ItemsSource="{Binding ArrivalMoneyTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            </Grid>
 
-            <DataGrid x:Name="Payments" 
-                      Grid.Column="1" 
-                      ItemsSource="{Binding PaymentsTable}" 
-                      AutoGenerateColumns="True" 
-                      Visibility="Collapsed" 
-                      Margin="5"
-                      ColumnWidth="*"
-                      IsReadOnly="True"
-                      CanUserReorderColumns="False"
-                      CanUserResizeColumns="False"
-                      HorizontalScrollBarVisibility="Auto"
-                      AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            <Grid Grid.Column="1" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Платежи" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="Payments" Grid.Row="1" ItemsSource="{Binding PaymentsTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            </Grid>
 
-            <DataGrid x:Name="Orders" 
-                      Grid.Column="2" 
-                      ItemsSource="{Binding OrdersTable}" 
-                      AutoGenerateColumns="True" 
-                      Visibility="Collapsed" 
-                      Margin="5"
-                      ColumnWidth="*"
-                      IsReadOnly="True"
-                      CanUserReorderColumns="False"
-                      CanUserResizeColumns="False"
-                      HorizontalScrollBarVisibility="Auto"
-                      AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            <Grid Grid.Column="2" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Заказы" FontSize="16" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center"/>
+                <DataGrid x:Name="Orders" Grid.Row="1" ItemsSource="{Binding OrdersTable}" AutoGenerateColumns="True" Visibility="Collapsed" ColumnWidth="*" IsReadOnly="True" CanUserReorderColumns="False" CanUserResizeColumns="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+            </Grid>
         </Grid>
-        
+
         <ProgressBar x:Name="LoadingBar" 
                  Grid.Row="0" 
                  IsIndeterminate="True" 
